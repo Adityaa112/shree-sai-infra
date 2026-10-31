@@ -11,6 +11,7 @@
 .nav--open {
   background: rgba(7, 17, 29, 0.94);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
   padding-block: 8px;
 }
@@ -31,6 +32,10 @@
 .nav__brand img {
   border-radius: 6px;
   background: #fff;
+}
+
+.nav__brand span {
+  white-space: nowrap;
 }
 
 .nav__brand strong {
@@ -96,16 +101,26 @@
   white-space: nowrap;
 }
 
-.nav__brand span {
-  white-space: nowrap;
-}
-
 .nav__toggle,
 .nav__call-mobile {
   display: none;
 }
 
+/* ---------- mobile / tablet ---------- */
 @media (max-width: 1020px) {
+  /*
+   * IMPORTANT: no backdrop-filter on mobile.
+   * backdrop-filter turns the header into the containing block for
+   * position:fixed children, so the slide-out menu would shrink to the
+   * header's height and its links would spill over the page.
+   */
+  .nav--solid,
+  .nav--open {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--navy-950);
+  }
+
   .nav__cta {
     display: none;
   }
@@ -123,13 +138,19 @@
 
   .nav__links {
     position: fixed;
-    inset: 64px 0 0 0;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+    overflow-y: auto;
     flex-direction: column;
     gap: 0;
-    padding: 24px var(--gutter);
+    padding: 24px var(--gutter) 40px;
     background: var(--navy-950);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     transform: translateX(100%);
-    transition: transform 0.35s var(--ease);
+    transition: transform 0.35s var(--ease), visibility 0.35s;
     visibility: hidden;
   }
 
@@ -142,6 +163,10 @@
     font-size: 26px;
     padding: 16px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav__links a.is-active {
+    color: var(--orange);
   }
 
   .nav__links a::after {
