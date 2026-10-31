@@ -1,0 +1,74 @@
+.why__grid {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 1000px) {
+  .why__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .why__intro {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.why__intro h2 {
+  font-size: clamp(32px, 4.4vw, 50px);
+  margin: 16px 0 20px;
+}
+
+.why__intro p {
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+.why__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--steel-100);
+  border: 1px solid var(--steel-100);
+}
+
+@media (min-width: 560px) {
+  .why__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* 7 cards: let the last one span the full row instead of leaving a gap */
+  .why__card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.why__card {
+  background: var(--white);
+  padding: 28px 26px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.why__card svg {
+  color: var(--orange);
+}
+
+.why__card h3 {
+  font-size: 22px;
+  margin: 16px 0 8px;
+}
+
+.why__card p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  transition: color 0.25s;
+}
+
+.why__card:hover {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.why__card:hover p {
+  color: var(--steel-300);
+}

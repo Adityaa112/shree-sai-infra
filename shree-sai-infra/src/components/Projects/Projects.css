@@ -1,0 +1,144 @@
+.featured {
+  display: grid;
+  background: var(--navy-900);
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+@media (min-width: 960px) {
+  .featured {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.featured__img {
+  position: relative;
+  min-height: 300px;
+}
+
+.featured__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured__tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--orange);
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.featured__body {
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.featured__meta,
+.pcard__sector {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.featured h3 {
+  font-size: clamp(30px, 3.6vw, 42px);
+  margin: 10px 0 8px;
+}
+
+.featured__scope {
+  color: var(--steel-300);
+  margin-bottom: 24px;
+}
+
+.featured__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.featured__specs li {
+  background: var(--navy-900);
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  border-left: 3px solid var(--orange);
+}
+
+/* grid */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.pcard {
+  position: relative;
+  padding: 26px 24px;
+  border: 1px solid var(--steel-100);
+  background: var(--white);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.pcard::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 48px;
+  height: 3px;
+  background: var(--orange);
+  transition: width 0.35s var(--ease);
+}
+
+.pcard:hover {
+  border-color: var(--steel-300);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.pcard:hover::before {
+  width: calc(100% + 2px);
+}
+
+.pcard h3 {
+  font-size: 23px;
+  margin: 10px 0 6px;
+}
+
+.pcard__loc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.pcard__scope {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 14px 0 10px;
+}
+
+.pcard__specs li {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  border-top: 1px dashed var(--steel-100);
+}
