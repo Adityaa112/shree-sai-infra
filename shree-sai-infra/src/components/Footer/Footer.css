@@ -91,3 +91,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+.footer__contact b {
+  display: block;
+  font-weight: 600;
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}

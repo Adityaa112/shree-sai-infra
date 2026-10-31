@@ -4,7 +4,7 @@ import { imageByKey } from '@/data/gallery';
 import { useReveal } from '@/hooks/useReveal';
 import './About.css';
 
-const scope = ['Project Management', 'Fire & Life Safety Works', 'HVAC Systems', 'Electrical & ELV Systems'];
+const scope = ['Project Management', 'Fire & Life Safety Works', 'HVAC Systems', 'Electrical & ELV Systems', 'Plumbing Works', 'Design Consultancy'];
 
 export default function About() {
   const ref = useReveal<HTMLElement>();
@@ -17,10 +17,11 @@ export default function About() {
             <img src={imageByKey('elec-050')} alt="Factory floor with power distribution installed by Shree Sai Infra" loading="lazy" />
           </div>
           <div className="about__badge">
-            <strong>20+</strong>
+            <strong>{company.established}</strong>
             <span>
-              years of technical
-              <br />& execution experience
+              Established in Vadodara.
+              <br />
+              Backed by 20+ years of MEPF experience.
             </span>
           </div>
         </div>
@@ -28,11 +29,14 @@ export default function About() {
         <div className="about__copy">
           <p className="eyebrow reveal">About Us</p>
           <h2 id="about-title" className="reveal">
-            One accountable team for every service in your building.
+            Consulting &amp; contracting for every service in your building.
           </h2>
-          <p className="about__lead reveal">{company.about}</p>
-          <p className="reveal about__muted">All engineering design solutions are carried out, including but not limited to:</p>
-          <ul className="about__scope reveal">
+          {company.about.map((p, i) => (
+            <p key={i} className={`reveal ${i === 0 ? 'about__lead' : 'about__body'}`}>
+              {p}
+            </p>
+          ))}
+          <ul className="about__scope reveal" aria-label="Scope of work">
             {scope.map((s) => (
               <li key={s}>
                 <CheckCircle2 size={18} aria-hidden="true" /> {s}
@@ -53,6 +57,18 @@ export default function About() {
             </article>
           </div>
         </div>
+      </div>
+
+      <div className="container">
+        <ul className="about__attrs" aria-label="Our attributes">
+          {company.attributes.map((a, i) => (
+            <li key={a.title} className="reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

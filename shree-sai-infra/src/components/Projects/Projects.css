@@ -1,3 +1,141 @@
+/* ---------- MEPF projects ---------- */
+.mepf {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(56px, 8vw, 88px);
+}
+
+@media (min-width: 960px) {
+  .mepf {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.mepf__col {
+  border: 1px solid var(--steel-100);
+  border-top: 4px solid var(--navy-900);
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--paper);
+}
+
+.mepf__col--live {
+  border-top-color: var(--orange);
+  background: var(--white);
+}
+
+.mepf__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.mepf__title svg {
+  color: var(--orange);
+}
+
+.mepf__title span {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border: 1px solid var(--steel-300);
+  padding: 2px 8px;
+}
+
+.mepf__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px dashed var(--steel-300);
+}
+
+.mepf__list strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mepf__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.mepf__list em {
+  font-style: normal;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-700);
+  background: var(--white);
+  border: 1px solid var(--steel-100);
+  padding: 4px 8px;
+}
+
+.mepf__list em.mepf__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange-600);
+  border-color: rgba(242, 106, 27, 0.35);
+  background: rgba(242, 106, 27, 0.06);
+}
+
+.mepf__live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.mepf__note {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 520px) {
+  .mepf__list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+.projects__sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(26px, 3.4vw, 34px);
+  margin-bottom: 24px;
+}
+
+.projects__sub span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  background: var(--orange);
+  padding: 4px 8px;
+}
+
 .featured {
   display: grid;
   background: var(--navy-900);

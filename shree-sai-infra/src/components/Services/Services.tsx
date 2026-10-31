@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Fan, Flame, Zap, Cctv, Compass, ChevronRight, type LucideIcon } from 'lucide-react';
+import { Fan, Flame, Zap, Cctv, Droplets, Compass, ChevronRight, type LucideIcon } from 'lucide-react';
 import { disciplines, type DisciplineId } from '@/data/company';
 import { imageByKey } from '@/data/gallery';
 import { useReveal } from '@/hooks/useReveal';
@@ -10,6 +10,7 @@ const meta: Record<DisciplineId, { icon: LucideIcon; tone: string; image: string
   fire: { icon: Flame, tone: 'var(--red)', image: 'fire-032' },
   electrical: { icon: Zap, tone: 'var(--orange)', image: 'elec-052' },
   elv: { icon: Cctv, tone: 'var(--lime)', image: 'elec-046' },
+  plumbing: { icon: Droplets, tone: 'var(--blue)', image: 'hvac-038' },
   engineering: { icon: Compass, tone: 'var(--steel-300)', image: 'elec-060' },
 };
 
@@ -41,14 +42,14 @@ export default function Services() {
           <div>
             <p className="eyebrow reveal">What We Do</p>
             <h2 id="services-title" className="reveal" style={{ marginTop: 16 }}>
-              Five disciplines.
+              Six disciplines.
               <br />
               One coordinated design.
             </h2>
           </div>
           <p className="reveal">
-            Design consultancy, supply, installation, testing and commissioning — plus statutory approvals and annual
-            maintenance — handled in-house so services never clash on site.
+            Mechanical, Electrical, Plumbing and Fire — plus ELV and design consultancy. Supply, installation, testing,
+            commissioning, statutory approvals and annual maintenance, handled in-house so services never clash on site.
           </p>
         </div>
 

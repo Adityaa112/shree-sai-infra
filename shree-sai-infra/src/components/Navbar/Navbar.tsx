@@ -9,6 +9,7 @@ const links = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'founder', label: 'Leadership' },
+  { id: 'products', label: 'Products' },
   { id: 'projects', label: 'Projects' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'contact', label: 'Contact' },

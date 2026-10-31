@@ -26,6 +26,7 @@
   position: absolute;
   right: -8px;
   bottom: 0;
+  max-width: calc(100% - 24px);
   background: var(--navy-900);
   color: var(--white);
   padding: 22px 26px;
@@ -37,7 +38,7 @@
 
 .about__badge strong {
   font-family: var(--font-display);
-  font-size: 56px;
+  font-size: 52px;
   line-height: 1;
   color: var(--orange);
 }
@@ -58,17 +59,16 @@
   color: var(--ink);
 }
 
-.about__muted {
-  margin-top: 20px;
+.about__body {
+  margin-top: 14px;
   color: var(--ink-soft);
-  font-size: 15px;
 }
 
 .about__scope {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px 24px;
-  margin-top: 14px;
+  margin-top: 22px;
 }
 
 .about__scope li {
@@ -111,6 +111,37 @@
 }
 
 .about__vm p {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* attributes strip */
+.about__attrs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  margin-top: clamp(56px, 8vw, 88px);
+  background: var(--steel-100);
+  border: 1px solid var(--steel-100);
+}
+
+.about__attrs li {
+  background: var(--white);
+  padding: 28px 24px;
+}
+
+.about__attrs span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--orange);
+}
+
+.about__attrs h3 {
+  font-size: 22px;
+  margin: 10px 0 8px;
+}
+
+.about__attrs p {
   font-size: 15px;
   color: var(--ink-soft);
 }

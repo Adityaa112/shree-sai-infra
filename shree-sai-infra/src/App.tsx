@@ -7,6 +7,7 @@ import Process from './components/Process/Process';
 import WhyUs from './components/WhyUs/WhyUs';
 import Founder from './components/Founder/Founder';
 import Capabilities from './components/Capabilities/Capabilities';
+import Products from './components/Products/Products';
 import Projects from './components/Projects/Projects';
 import Gallery from './components/Gallery/Gallery';
 import Clients from './components/Clients/Clients';
@@ -30,6 +31,7 @@ export default function App() {
         <WhyUs />
         <Founder />
         <Capabilities />
+        <Products />
         <Projects />
         <Gallery />
         <Clients />

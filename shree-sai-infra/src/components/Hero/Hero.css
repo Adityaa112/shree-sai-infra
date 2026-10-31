@@ -84,6 +84,7 @@
 .chip--red { --tone: var(--red); }
 .chip--orange { --tone: var(--orange); }
 .chip--lime { --tone: var(--lime); }
+.chip--blue { --tone: var(--blue); }
 
 /* collage */
 .hero__visual {

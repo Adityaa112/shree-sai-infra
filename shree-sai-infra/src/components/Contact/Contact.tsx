@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { MapPin, Mail, Phone, Send, CheckCircle2, MessageCircle } from 'lucide-react';
-import { company, disciplines } from '@/data/company';
+import { MapPin, Mail, Phone, Send, CheckCircle2, MessageCircle, User } from 'lucide-react';
+import { company, disciplines, offices } from '@/data/company';
 import { useReveal } from '@/hooks/useReveal';
 import './Contact.css';
 
@@ -154,20 +154,7 @@ export default function Contact() {
           </form>
 
           <aside className="contact__info reveal">
-            <ul>
-              <li>
-                <MapPin aria-hidden="true" />
-                <div>
-                  <h3>Office</h3>
-                  <p>
-                    {company.address.line1}
-                    <br />
-                    {company.address.line2}
-                    <br />
-                    {company.address.city}
-                  </p>
-                </div>
-              </li>
+            <ul className="contact__direct">
               <li>
                 <Phone aria-hidden="true" />
                 <div>
@@ -183,6 +170,27 @@ export default function Contact() {
                 </div>
               </li>
             </ul>
+
+            <ul className="contact__offices">
+              {offices.map((o) => (
+                <li key={o.lines[0]} className={o.primary ? 'is-primary' : undefined}>
+                  <p className="contact__otype">
+                    <MapPin size={15} aria-hidden="true" /> {o.type} · {o.city}
+                  </p>
+                  <address>
+                    {o.lines.map((l) => (
+                      <span key={l}>{l}</span>
+                    ))}
+                  </address>
+                  {o.contact && (
+                    <a className="contact__person" href={`tel:${o.contact.phone.replace(/\s/g, '')}`}>
+                      <User size={14} aria-hidden="true" /> {o.contact.name} · {o.contact.phone}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+
             <a
               className="btn contact__wa"
               href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent('Hello Shree Sai Infra, I would like to discuss a project.')}`}
@@ -193,7 +201,7 @@ export default function Contact() {
             </a>
             <div className="contact__map">
               <iframe
-                title="Shree Sai Infra office location on map"
+                title="Shree Sai Infra Vadodara office (Chandan Complex) on map"
                 src={mapSrc}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

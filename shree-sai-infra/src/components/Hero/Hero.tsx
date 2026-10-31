@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowDown, Flame, Zap, Fan, Cctv } from 'lucide-react';
+import { ArrowRight, ArrowDown, Flame, Zap, Fan, Cctv, Droplets } from 'lucide-react';
 import { imageByKey } from '@/data/gallery';
 import './Hero.css';
 
@@ -6,6 +6,7 @@ const disciplines = [
   { icon: Fan, label: 'HVAC', tone: 'cyan' },
   { icon: Flame, label: 'Fire & Life Safety', tone: 'red' },
   { icon: Zap, label: 'Electrical', tone: 'orange' },
+  { icon: Droplets, label: 'Plumbing', tone: 'blue' },
   { icon: Cctv, label: 'IP · CCTV · ACS', tone: 'lime' },
 ];
 
@@ -20,8 +21,8 @@ export default function Hero() {
             We design &amp; build the <span>systems</span> that keep buildings running.
           </h1>
           <p className="hero__lead">
-            Shree Sai Infra delivers turnkey MEPF — HVAC, fire protection, power distribution up to 66&nbsp;kV and
-            ELV security — from concept design and tendering through installation, commissioning and long-term
+            Shree Sai Infra delivers turnkey MEPF — HVAC, fire protection, power distribution up to 66&nbsp;kV,
+            plumbing and ELV security — from concept design and tendering through installation, commissioning and long-term
             maintenance.
           </p>
 
@@ -73,8 +74,8 @@ export default function Hero() {
       <div className="container">
         <dl className="hero__titleblock">
           <div>
-            <dt>Firm</dt>
-            <dd>Shree Sai Infra</dd>
+            <dt>Established</dt>
+            <dd>2019</dd>
           </div>
           <div>
             <dt>Discipline</dt>
@@ -85,8 +86,8 @@ export default function Hero() {
             <dd>NBC-16 · NFPA · TAC · FM Global · UL</dd>
           </div>
           <div>
-            <dt>Base</dt>
-            <dd>Vadodara, Gujarat</dd>
+            <dt>Offices</dt>
+            <dd>Vadodara · Rajkot</dd>
           </div>
         </dl>
       </div>

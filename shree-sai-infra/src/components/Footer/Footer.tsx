@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 import logo from '@/assets/brand/logo.webp';
-import { company, disciplines } from '@/data/company';
+import { company, disciplines, offices } from '@/data/company';
 import './Footer.css';
 
 export default function Footer() {
@@ -14,7 +14,8 @@ export default function Footer() {
           <p className="footer__name">Shree Sai Infra</p>
           <p className="footer__tag">{company.tagline}</p>
           <p className="footer__about">
-            Engineering consultants &amp; contractors for HVAC, Fire &amp; Life Safety, Electrical and ELV systems.
+            Established {company.established}. Engineering consultants &amp; contractors for HVAC, Fire &amp; Life
+            Safety, Electrical, Plumbing and ELV systems.
           </p>
         </div>
 
@@ -34,6 +35,7 @@ export default function Footer() {
           <ul>
             <li><a href="#about">About Us</a></li>
             <li><a href="#founder">Leadership</a></li>
+            <li><a href="#products">Products</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -43,12 +45,17 @@ export default function Footer() {
         <div>
           <h3>Contact</h3>
           <ul className="footer__contact">
-            <li>
-              <MapPin size={16} aria-hidden="true" />
-              <span>
-                {company.address.line1}, {company.address.line2}, {company.address.city}
-              </span>
-            </li>
+            {offices.map((o) => (
+              <li key={o.lines[0]}>
+                <MapPin size={16} aria-hidden="true" />
+                <span>
+                  <b>
+                    {o.type}, {o.city}
+                  </b>
+                  {o.lines.join(', ')}
+                </span>
+              </li>
+            ))}
             <li>
               <Phone size={16} aria-hidden="true" />
               <a href={`tel:${company.phoneRaw}`}>{company.phone}</a>

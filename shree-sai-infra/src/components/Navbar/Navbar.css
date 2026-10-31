@@ -107,7 +107,7 @@
 }
 
 /* ---------- mobile / tablet ---------- */
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   /*
    * IMPORTANT: no backdrop-filter on mobile.
    * backdrop-filter turns the header into the containing block for

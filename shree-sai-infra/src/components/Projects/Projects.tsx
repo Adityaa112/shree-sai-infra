@@ -1,5 +1,5 @@
-import { MapPin, Plane } from 'lucide-react';
-import { projects } from '@/data/company';
+import { MapPin, Plane, CheckCircle2, Loader } from 'lucide-react';
+import { projects, mepfProjects } from '@/data/company';
 import { imageByKey } from '@/data/gallery';
 import { useReveal } from '@/hooks/useReveal';
 import './Projects.css';
@@ -15,14 +15,68 @@ export default function Projects() {
           <div>
             <p className="eyebrow reveal">Project Experience</p>
             <h2 id="projects-title" className="reveal" style={{ marginTop: 16 }}>
-              Power systems we've delivered.
+              Projects we've delivered.
             </h2>
           </div>
           <p className="reveal">
-            A selection of electrical projects across aviation, pharma, manufacturing, education and hospitality —
+            Hospitals, infrastructure, industry, housing and hospitality — MEPF packages and complete power systems,
             each designed, installed, tested and commissioned by our team.
           </p>
         </div>
+
+        {/* ---------- MEPF projects ---------- */}
+        <div className="mepf reveal">
+          <div className="mepf__col">
+            <h3 className="mepf__title">
+              <CheckCircle2 size={20} aria-hidden="true" /> MEPF Projects Completed
+              <span>{mepfProjects.completed.length}</span>
+            </h3>
+            <ul className="mepf__list">
+              {mepfProjects.completed.map((p) => (
+                <li key={p.name}>
+                  <div>
+                    <strong>{p.name}</strong>
+                    <span className="mepf__loc">
+                      <MapPin size={13} aria-hidden="true" /> {p.location}
+                    </span>
+                  </div>
+                  <em>{p.sector}</em>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mepf__col mepf__col--live">
+            <h3 className="mepf__title">
+              <Loader size={20} aria-hidden="true" /> Under Execution
+              <span>{mepfProjects.ongoing.length}</span>
+            </h3>
+            <ul className="mepf__list">
+              {mepfProjects.ongoing.map((p) => (
+                <li key={p.name}>
+                  <div>
+                    <strong>{p.name}</strong>
+                    <span className="mepf__loc">
+                      <MapPin size={13} aria-hidden="true" /> {p.location}
+                    </span>
+                  </div>
+                  <em className="mepf__live">
+                    <i aria-hidden="true" /> In progress
+                  </em>
+                </li>
+              ))}
+            </ul>
+            <p className="mepf__note">
+              Sectors served: healthcare, government housing, railways, oil &amp; gas, industrial and public
+              institutions.
+            </p>
+          </div>
+        </div>
+
+        {/* ---------- Electrical portfolio ---------- */}
+        <h3 className="projects__sub reveal">
+          <span>E-03</span> Electrical portfolio
+        </h3>
 
         <article className="featured reveal">
           <div className="featured__img">
