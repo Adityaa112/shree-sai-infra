@@ -45,8 +45,9 @@ src/
 
 ## Before going live
 
-1. **Contact form** currently opens the visitor's email app (`mailto:`). To receive
-   enquiries directly, wire `onSubmit` in `Contact.tsx` to Formspree, EmailJS, or an API.
+1. **Contact form** sends enquiries via [Web3Forms](https://app.web3forms.com) to
+   `company.email` (key in `src/data/company.ts`). After buying the domain, update the
+   form's Website URL in the Web3Forms dashboard — the key stays the same.
 2. **Photos** were extracted from the PDF profile and are low-resolution. Replace with
    original site photos (same filenames) for a sharper result.
 3. Add `og:image`, a `sitemap.xml` and `robots.txt` once the domain is known.

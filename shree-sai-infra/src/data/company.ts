@@ -37,6 +37,8 @@ export const company = {
   tagline: 'MEPF Designers & Contractors',
   established: 2019,
   email: 'shreesaiinfra045@gmail.com',
+  /** Web3Forms public access key — contact form submissions are emailed to `email` above. */
+  web3formsKey: 'af87b81d-a812-42ac-9e52-3cc5f7b0f1ed',
   phone: '+91 82009 59305',
   phoneRaw: '+918200959305',
   whatsapp: '918200959305',

@@ -106,6 +106,20 @@
   text-decoration: underline;
 }
 
+.contact__ok--error {
+  background: #fdeeee;
+  border-left-color: #c93a3a;
+}
+
+.contact__ok--error svg {
+  color: #c93a3a;
+}
+
+.contact__form button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .contact__info {
   background: var(--navy-900);
   color: var(--white);

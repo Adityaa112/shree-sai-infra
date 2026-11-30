@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { MapPin, Mail, Phone, Send, CheckCircle2, MessageCircle, User } from 'lucide-react';
+import { MapPin, Mail, Phone, Send, CheckCircle2, AlertCircle, MessageCircle, User } from 'lucide-react';
 import { company, disciplines, offices } from '@/data/company';
 import { useReveal } from '@/hooks/useReveal';
 import './Contact.css';
@@ -31,7 +31,7 @@ export default function Contact() {
   const ref = useReveal<HTMLElement>();
   const [form, setForm] = useState<FormState>(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -39,31 +39,43 @@ export default function Contact() {
     if (errors[name as keyof FormState]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
-  /**
-   * No backend yet: we open the visitor's mail client with the enquiry pre-filled.
-   * To receive submissions directly, replace this with a call to Formspree,
-   * EmailJS, or your own API endpoint.
-   */
-  const onSubmit = (e: FormEvent) => {
+  /** Sends the enquiry via Web3Forms, which emails it to `company.email`. */
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const errs = validate(form);
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
-    const subject = `Enquiry: ${form.service} — ${form.name}`;
-    const body = [
-      `Name: ${form.name}`,
-      `Company: ${form.company || '-'}`,
-      `Phone: ${form.phone}`,
-      `Email: ${form.email || '-'}`,
-      `Service: ${form.service}`,
-      '',
-      form.message,
-    ].join('\n');
+    // Honeypot: bots fill hidden fields, humans don't.
+    const botcheck = (e.currentTarget.elements.namedItem('botcheck') as HTMLInputElement | null)?.checked;
+    if (botcheck) return;
 
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setForm(empty);
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: company.web3formsKey,
+          subject: `Website Enquiry: ${form.service} — ${form.name}`,
+          from_name: 'Shree Sai Infra Website',
+          ...(form.email && { replyto: form.email }),
+          Name: form.name,
+          Company: form.company || '-',
+          Phone: form.phone,
+          Email: form.email || '-',
+          Service: form.service,
+          Message: form.message,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) throw new Error(data?.message || `HTTP ${res.status}`);
+      setStatus('sent');
+      setForm(empty);
+    } catch {
+      setStatus('error');
+    }
   };
 
   const field = (name: keyof FormState) => ({
@@ -100,12 +112,20 @@ export default function Contact() {
 
         <div className="contact__grid">
           <form className="contact__form reveal" onSubmit={onSubmit} noValidate>
-            {sent && (
+            {status === 'sent' && (
               <p className="contact__ok" role="status">
-                <CheckCircle2 size={20} /> Your email app should have opened with the enquiry. If not, write to{' '}
+                <CheckCircle2 size={20} /> Thank you! Your enquiry has been sent. Our team will get back to you shortly.
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="contact__ok contact__ok--error" role="alert">
+                <AlertCircle size={20} /> Sorry, your enquiry could not be sent. Please try again, call{' '}
+                <a href={`tel:${company.phoneRaw}`}>{company.phone}</a> or email{' '}
                 <a href={`mailto:${company.email}`}>{company.email}</a>.
               </p>
             )}
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" hidden />
+
             <div className="contact__row">
               <label className="field">
                 <span>Full name *</span>
@@ -148,8 +168,8 @@ export default function Contact() {
               <textarea {...field('message')} rows={5} placeholder="Site location, building type, area, timeline…" />
               {err('message')}
             </label>
-            <button type="submit" className="btn btn--primary">
-              Send Enquiry <Send size={18} />
+            <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send Enquiry'} <Send size={18} />
             </button>
           </form>
 
